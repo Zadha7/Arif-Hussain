@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    // Collection: motors
+    // Fields:
+    //   - customerName: string (required)
+    //   - motorName: string (required)
+    //   - hp: string
+    //   - amp: string
+    //   - rpm: string
+    //   - problem: string
+    //   - date: string
+    //   - type: string (single/three)
+    //   - standing: map
+    //   - running: map
+    //   - coreSize: string
+    //   - circleSize: string
+    //   - uid: string (required, owner ID)
+    //   - createdAt: string (ISO 8601)
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidMotor(data) {
+      return data.customerName is string && data.customerName.size() > 0 && data.customerName.size() < 100 &&
+             data.motorName is string && data.motorName.size() > 0 && data.motorName.size() < 100 &&
+             data.uid == request.auth.uid &&
+             data.type in ['single', 'three'];
+    }
+
+    match /motors/{motorId} {
+      allow read: if isOwner(resource.data.uid);
+      allow create: if isAuthenticated() && isValidMotor(request.resource.data);
+      allow update: if isOwner(resource.data.uid) && isValidMotor(request.resource.data);
+      allow delete: if isOwner(resource.data.uid);
+    }
+    
+    match /test/connection {
+      allow read: if true;
+    }
+  }
+}

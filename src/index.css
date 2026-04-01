@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-electric-blue: #00cfff;
+  --color-neon-orange: #ff6a00;
+  --color-deep-navy: #0a0e17;
+  --color-glass-bg: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white selection:bg-electric-blue/30 overflow-x-hidden;
+    background: radial-gradient(circle at top right, #1a1f35, #000000);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl;
+  }
+  
+  .neon-glow-blue {
+    box-shadow: 0 0 15px rgba(0, 207, 255, 0.4);
+  }
+  
+  .neon-glow-orange {
+    box-shadow: 0 0 15px rgba(255, 106, 0, 0.4);
+  }
+
+  .neon-border-blue {
+    @apply border-electric-blue/50 focus:border-electric-blue focus:ring-1 focus:ring-electric-blue/50;
+  }
+
+  .neon-border-orange {
+    @apply border-neon-orange/50 focus:border-neon-orange focus:ring-1 focus:ring-neon-orange/50;
+  }
+
+  .btn-neon-blue {
+    @apply bg-gradient-to-r from-electric-blue/80 to-electric-blue hover:from-electric-blue hover:to-cyan-400 text-black font-bold py-2 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(0,207,255,0.3)];
+  }
+
+  .btn-neon-orange {
+    @apply bg-gradient-to-r from-neon-orange/80 to-neon-orange hover:from-neon-orange hover:to-orange-400 text-white font-bold py-2 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(255,106,0,0.3)];
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-black;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-electric-blue/20 rounded-full hover:bg-electric-blue/40 transition-colors;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Electric Spark Animation */
+@keyframes spark {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.animate-spark {
+  animation: spark 0.1s infinite;
+}

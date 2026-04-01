@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "MotorRecord": {
+      "title": "Motor Record",
+      "description": "A record of a motor's technical specifications and winding formula.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "description": "Name of the customer." },
+        "motorName": { "type": "string", "description": "Name or model of the motor." },
+        "hp": { "type": "string", "description": "Horsepower rating." },
+        "amp": { "type": "string", "description": "Ampere rating." },
+        "rpm": { "type": "string", "description": "RPM rating." },
+        "problem": { "type": "string", "description": "Description of the problem." },
+        "date": { "type": "string", "description": "Date of the record." },
+        "type": { "type": "string", "enum": ["single", "three"], "description": "Phase type." },
+        "standing": {
+          "type": "object",
+          "properties": {
+            "coils": { "type": "string" },
+            "pitch": { "type": "string" },
+            "turns": { "type": "string" },
+            "connection": { "type": "string" },
+            "gauge": { "type": "string" },
+            "weight": { "type": "string" }
+          }
+        },
+        "running": {
+          "type": "object",
+          "properties": {
+            "coils": { "type": "string" },
+            "pitch": { "type": "string" },
+            "turns": { "type": "string" },
+            "connection": { "type": "string" },
+            "gauge": { "type": "string" },
+            "weight": { "type": "string" }
+          }
+        },
+        "coreSize": { "type": "string" },
+        "circleSize": { "type": "string" },
+        "uid": { "type": "string", "description": "User ID of the owner." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "motorName", "uid"]
+    }
+  },
+  "firestore": {
+    "/motors/{motorId}": {
+      "schema": "MotorRecord",
+      "description": "Collection of motor records."
+    }
+  }
+}
